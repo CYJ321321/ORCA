@@ -202,8 +202,12 @@ def liar_available():
 
 
 def check_predictions(liar):
-    print("\n5. Predictions (compare these numbers with the tables of the paper)")
+    print("\n5. Predictions written by src/train.py and src/gbdt.py")
     man = pd.read_csv(ROOT / "results" / "manifest.csv")
+    pred_root = ROOT / "results" / "predictions"
+    if not any(pred_root.glob("*/*.csv")):
+        print("  (none yet) Predictions are written to results/predictions/ when the code is run (see README).")
+        return
     parts = {}
     for k in range(1, 6):
         f = ROOT / "data" / "splits_speaker_disjoint" / f"partition_{k}.csv"
@@ -217,9 +221,12 @@ def check_predictions(liar):
                 else [f"partition{k}" for k in range(1, 6)])
         f1s, maes, fine = [], [], True
         missing = [run for run in runs if not (d / f"{run}.csv").exists()]
-        if missing:
+        if missing and len(missing) < len(runs):
             bad(f"{r['config']}: missing {', '.join(m + '.csv' for m in missing)}")
             fine = False
+        elif missing:
+            print(f"  (not run yet) {r['config']}")
+            continue
         for run in runs:
             f = d / f"{run}.csv"
             if not f.exists():
@@ -252,7 +259,8 @@ def check_predictions(liar):
 def check_tables():
     print("\n6. Result tables")
     t = list((ROOT / "results" / "tables").glob("*.csv"))
-    (ok if t else bad)(f"{len(t)} table files in results/tables" if t else "results/tables is empty")
+    print(f"  {len(t)} table files in results/tables" if t else
+          "  (none yet) written by src/gbdt.py and tools/aggregate_tables.py")
 
 
 if __name__ == "__main__":

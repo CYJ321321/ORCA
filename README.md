@@ -4,6 +4,8 @@ Code and data for the paper *"Credibility-Aware Ordinal Learning for Fine-Graine
 Detection with LLM Supervision"* (under review).
 This anonymised copy is provided for peer review.
 
+Per-seed predictions, training logs and result tables are written to `results/` when the code is run.
+
 | Paper | Files |
 |---|---|
 | LIAR-CoT, 12,783 GPT-4o annotations (Sec. 3.5.1, App. A–B) | `data/liar_cot/liar_cot.jsonl` (built by `tools/build_liar_cot.py`) |
@@ -17,9 +19,9 @@ This anonymised copy is provided for peer review.
 | Hyperparameter selection on validation (Sec. 3.6) | `src/tune.py` |
 | Metadata-only GBDT, leakage probes (Tables 6, 7, 12, 13) | `src/gbdt.py` |
 | Cost (Table 14) | `src/measure_cost.py` |
-| Per-seed test predictions of every configuration | `results/predictions/` (list in `results/manifest.csv`) |
-| Training logs (curves, selected epoch, time, memory) | `results/logs/` |
-| All table values, incl. Weighted-F1, and every paired test | `results/tables/` (`tools/aggregate_tables.py`) |
+| Per-seed test predictions of every configuration (written when run) | `results/predictions/` (list in `results/manifest.csv`) |
+| Training logs: curves, selected epoch, time, memory (written when run) | `results/logs/` |
+| All table values, incl. Weighted-F1, and every paired test (written when run) | `results/tables/` (`tools/aggregate_tables.py`) |
 | Paired significance tests (Sec. 4.2.2) | `tools/paired_tests.py` |
 
 File formats are documented in [`data/FORMAT.md`](data/FORMAT.md). `bash run_all.sh` runs everything.
@@ -38,10 +40,7 @@ unbalanced quotation marks are merged and lost (Sec. 4.2.1).
 ## 2. Check the released files (no GPU, about a minute)
 
 ```bash
-python tools/check_release.py     # formats, counts, OOF histories recomputed from LIAR, predictions
-python tools/paired_tests.py orca roberta_base                     # Table 7: Macro-F1
-python tools/paired_tests.py orca roberta_base --metric mae        # Table 7: MAE
-python tools/paired_tests.py orca_disjoint roberta_base_disjoint   # Table 12
+python tools/check_release.py     # formats, counts, OOF histories recomputed from LIAR, LIAR2 matching
 ```
 
 ## 3. Data preparation and leakage probes (CPU, about 15 minutes)
@@ -57,6 +56,8 @@ python src/gbdt.py                # Table 6, GBDT rows of Tables 7 and 12, Table
 python src/train.py --config orca --seed 0                      # standard partition, seeds 0-4
 python src/train.py --config orca_disjoint --partition 1        # speaker-disjoint partitions 1-5
 python tools/aggregate_tables.py                                # results/tables/
+python tools/paired_tests.py orca roberta_base                  # one paired comparison (Macro-F1)
+python tools/paired_tests.py orca roberta_base --metric mae     # ... and MAE
 ```
 
 A seed fixes initialisation, data order, the OOF fold assignment and dropout masks. Configuration
@@ -77,5 +78,5 @@ Only training-partition annotations are used in training.
 
 ## 6. Licence
 
-Code: MIT (see `LICENSE`). LIAR-CoT, partitions, OOF histories and predictions: CC BY-NC 4.0
+Code: MIT (see `LICENSE`). LIAR-CoT, partitions and OOF histories: CC BY-NC 4.0
 (see `DATA_LICENSE.md`). LIAR, LIAR2 and LIAR-PLUS remain under their own terms and are not included.
