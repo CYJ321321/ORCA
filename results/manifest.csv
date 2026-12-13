@@ -1,0 +1,29 @@
+config,protocol,table,description
+gbdt_oof,standard,Table 7(a),Metadata-only GBDT with OOF credit history
+roberta_base,standard,Table 7(a); Table 9,Text-only RoBERTa-base
+wang_cnn,standard,Table 7(b),Wang et al. hybrid CNN (re-implemented)
+liu_bert,standard,Table 7(b),Liu et al. BERT (re-implemented)
+long_lstm,standard,Table 7(b),Long et al. attention LSTM (re-implemented)
+kirilin_strube,standard,Table 7(b),Kirilin & Strube (re-implemented)
+alhindi,standard,Table 7(b),Alhindi et al. with post-ruling justification (re-implemented)
+orca,standard,Table 7(b); Table 9; Table 10,ORCA (selected configuration)
+gbdt_raw,standard,Table 7(c),Diagnostic: metadata-only GBDT with label-inclusive counts
+orca_raw,standard,Table 7(c),Diagnostic: ORCA with label-inclusive counts
+roberta_coral,standard,Table 9,+ CORAL
+mgsm_categorical,standard,Table 9,+ MGSM (categorical fields only)
+mgsm_full,standard,Table 9; Table 10,+ MGSM (categorical + OOF credit) = ORCA w/o LATM = no LLM
+latm_weight_only,standard,Table 9; Table 10,+ LATM weighting only (Eq. 18)
+orca_wo_coral,standard,Table 9,ORCA without CORAL
+orca_wo_mgsm,standard,Table 9,ORCA without MGSM
+orca_wo_name,standard,Table 9; Table 11,ORCA without speaker name
+orca_wo_iddrop,standard,Table 9,ORCA without identity dropout
+none_class_reweight,standard,Table 10,No fusion; class re-weighting control
+none_prob_weight,standard,Table 10,No fusion; 1 + alpha c_i
+none_decisive_unnorm,standard,Table 10,No fusion; 1 + alpha u_i
+zero_uniform,standard,Table 10,Zero-at-inference fusion; uniform weights
+zero_eq18,standard,Table 10,Zero-at-inference fusion; Eq. 18 weights
+distill_uniform,standard,Table 10,Distillation; uniform weights
+gbdt_oof_disjoint,disjoint,Table 12,Metadata-only GBDT (speaker-disjoint)
+roberta_base_disjoint,disjoint,Table 12,RoBERTa-base (speaker-disjoint)
+orca_wo_name_disjoint,disjoint,Table 12,ORCA without speaker name (speaker-disjoint)
+orca_disjoint,disjoint,Table 12,ORCA (speaker-disjoint)

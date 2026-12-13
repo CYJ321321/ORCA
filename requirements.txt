@@ -1,0 +1,8 @@
+# Versions used for the paper's experiments (Section 4.2.4).
+torch==2.0.0          # CUDA 11.7 build
+transformers==4.44.2
+tokenizers
+scikit-learn==1.2.2
+numpy
+pandas
+scipy
