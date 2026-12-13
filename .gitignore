@@ -1,0 +1,21 @@
+# raw benchmark data (not redistributed)
+data/raw/
+# model checkpoints
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+runs/
+wandb/
+/logs/
+# secrets
+.env
+*.key
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# identifying terms for tools/check_anonymity.py (never commit)
+*.local.txt
